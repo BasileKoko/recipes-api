@@ -117,11 +117,10 @@ add_final_review_to_state_tool = FunctionTool.from_defaults(
 )
 
 
-def post_final_comment(pr_number: int, comment: str) -> None:
+def post_final_comment(pr_number: int, comment: str) -> str:
     pr = repo.get_pull(pr_number)
-    pr.create_review(body=comment)
-    print("Comment posted.")
-
+    review = pr.create_review(body=comment, event="COMMENT")
+    return f"Review posted to Github (id={review.id}, state={review.state})"
 
 post_final_comment_tool = FunctionTool.from_defaults(
     post_final_comment,
